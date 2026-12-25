@@ -1,0 +1,444 @@
+@{
+    ViewData["Title"] = "Home";
+    ViewData["Nav"] = "home";
+}
+
+    <main>
+        <section class="hero">
+            <img src="~/assets/img/Jetliner%20Above%20Golden%20Clouds.png" alt="Airplane flying above the clouds" class="hero-image">
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-content">
+                <span class="hero-badge">
+                    <i class="fa-solid fa-plane"></i>
+                    <span data-i18n="hero.badge">Your Journey Starts Here</span>
+                </span>
+                <h1 class="hero-title" data-i18n-html="hero.title">Explore The World<br>With <span>JetWay</span>.</h1>
+                <p class="hero-text" data-i18n="hero.text">Find your flight. Choose your seat. Enjoy your journey.</p>
+            </div>
+        </section>
+
+        <section class="search-section">
+            <div class="container">
+                <div class="search-panel">
+                <div class="search-tabs">
+                    <button type="button" class="search-tab active" id="tabFlights">
+                        <i class="fa-solid fa-plane"></i>
+                        <span data-i18n="search.button">Search Flights</span>
+                    </button>
+                    <button type="button" class="search-tab" id="tabManage">
+                        <i class="fa-solid fa-suitcase"></i>
+                        <span data-i18n="nav.manageBooking">Manage Booking</span>
+                    </button>
+                </div>
+                <form class="search-card" id="searchForm" action="/flights" method="get">
+                    <div class="field">
+                        <label for="fromCity" data-i18n="search.from">From</label>
+                        <div class="field-control">
+                            <i class="fa-solid fa-plane-departure"></i>
+                            <select id="fromCity" name="from">
+                            <option value="GYD" selected>Baku (GYD)</option>
+                            <option value="IST">Istanbul (IST)</option>
+                            <option value="DXB">Dubai (DXB)</option>
+                            <option value="LHR">London (LHR)</option>
+                            <option value="TBS">Tbilisi (TBS)</option>
+                            <option value="CDG">Paris (CDG)</option>
+                            <option value="FCO">Rome (FCO)</option>
+                            <option value="SVO">Moscow (SVO)</option>
+                            <option value="JFK">New York (JFK)</option>
+                            <option value="AYT">Antalya (AYT)</option>
+                            <option value="BER">Berlin (BER)</option>
+                            <option value="ALA">Almaty (ALA)</option>
+                            <option value="DOH">Doha (DOH)</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down field-arrow"></i>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="toCity" data-i18n="search.to">To</label>
+                        <div class="field-control">
+                            <i class="fa-solid fa-plane-arrival"></i>
+                            <select id="toCity" name="to">
+                            <option value="GYD">Baku (GYD)</option>
+                            <option value="IST" selected>Istanbul (IST)</option>
+                            <option value="DXB">Dubai (DXB)</option>
+                            <option value="LHR">London (LHR)</option>
+                            <option value="TBS">Tbilisi (TBS)</option>
+                            <option value="CDG">Paris (CDG)</option>
+                            <option value="FCO">Rome (FCO)</option>
+                            <option value="SVO">Moscow (SVO)</option>
+                            <option value="JFK">New York (JFK)</option>
+                            <option value="AYT">Antalya (AYT)</option>
+                            <option value="BER">Berlin (BER)</option>
+                            <option value="ALA">Almaty (ALA)</option>
+                            <option value="DOH">Doha (DOH)</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down field-arrow"></i>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="departDate" data-i18n="search.date">Departure Date</label>
+                        <div class="field-control">
+                            <i class="fa-regular fa-calendar"></i>
+                            <input type="date" id="departDate" name="date" required>
+                        </div>
+                    </div>
+
+                    <div class="field pax" id="paxField">
+                        <label for="paxToggle" data-i18n="search.passengers">Passengers</label>
+                        <div class="field-control">
+                            <i class="fa-solid fa-user-group"></i>
+                            <button type="button" class="pax-toggle" id="paxToggle"><span id="paxSummary">1 Adult</span></button>
+                            <i class="fa-solid fa-chevron-down field-arrow"></i>
+                        </div>
+                        <div class="pax-menu" id="paxMenu">
+                            <div class="pax-row">
+                                <div>
+                                    <strong data-i18n="pax.adults">Adults</strong>
+                                    <small data-i18n="pax.adultsDesc">12+ years</small>
+                                </div>
+                                <div class="stepper">
+                                    <button type="button" class="step-btn" data-type="adults" data-step="-1" aria-label="Decrease adults">-</button>
+                                    <span id="adultsCount">1</span>
+                                    <button type="button" class="step-btn" data-type="adults" data-step="1" aria-label="Increase adults">+</button>
+                                </div>
+                            </div>
+                            <div class="pax-row">
+                                <div>
+                                    <strong data-i18n="pax.children">Children</strong>
+                                    <small data-i18n="pax.childrenDesc">2-11 years</small>
+                                </div>
+                                <div class="stepper">
+                                    <button type="button" class="step-btn" data-type="children" data-step="-1" aria-label="Decrease children">-</button>
+                                    <span id="childrenCount">0</span>
+                                    <button type="button" class="step-btn" data-type="children" data-step="1" aria-label="Increase children">+</button>
+                                </div>
+                            </div>
+                            <div class="pax-row">
+                                <div>
+                                    <strong data-i18n="pax.infants">Infants</strong>
+                                    <small data-i18n="pax.infantsDesc">Under 2, on lap</small>
+                                </div>
+                                <div class="stepper">
+                                    <button type="button" class="step-btn" data-type="infants" data-step="-1" aria-label="Decrease infants">-</button>
+                                    <span id="infantsCount">0</span>
+                                    <button type="button" class="step-btn" data-type="infants" data-step="1" aria-label="Increase infants">+</button>
+                                </div>
+                            </div>
+                            <p class="pax-hint" data-i18n="pax.hint">Up to 9 travellers. One infant per adult.</p>
+                            <button type="button" class="pax-done" id="paxDone" data-i18n="pax.done">Done</button>
+                        </div>
+                        <input type="hidden" name="adults" id="adultsInput" value="1">
+                        <input type="hidden" name="children" id="childrenInput" value="0">
+                        <input type="hidden" name="infants" id="infantsInput" value="0">
+                    </div>
+
+                    <button type="submit" class="search-btn">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span data-i18n="search.button">Search Flights</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <div class="voice">
+                        <span class="voice-tooltip" data-i18n="voice.tooltip">Click to speak</span>
+                        <button type="button" class="voice-btn" id="voiceBtn" aria-label="Voice search">
+                            <i class="fa-solid fa-microphone"></i>
+                        </button>
+                        <div class="voice-hint">
+                            <i class="fa-solid fa-wave-square"></i>
+                            <span data-i18n="voice.hint">Say: "Baku to Istanbul tomorrow, 2 passengers"</span>
+                        </div>
+                    </div>
+                </form>
+
+                <form class="search-card hidden" id="manageForm">
+                    <div class="field">
+                        <label for="bookingCode" data-i18n="manage.code">Booking Code (PNR)</label>
+                        <div class="field-control">
+                            <i class="fa-solid fa-ticket"></i>
+                            <input type="text" id="bookingCode" name="code" placeholder="e.g. JW4K9P" data-i18n-placeholder="manage.codePlaceholder" maxlength="6" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="lastName" data-i18n="manage.lastName">Last Name</label>
+                        <div class="field-control">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="lastName" name="lastName" placeholder="As on your booking" data-i18n-placeholder="manage.lastNamePlaceholder" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="search-btn">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span data-i18n="manage.button">Find Booking</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+                <p class="manage-error hidden" id="manageError" data-i18n="manage.notFound">No booking found. Check your code and last name.</p>
+                </div>
+            </div>
+        </section>
+        <section class="destinations">
+            <div class="container">
+                <div class="section-head">
+                    <h2 class="section-title" data-i18n="destinations.title">Popular Destinations</h2>
+                    <div class="slider-arrows">
+                        <button type="button" class="slider-arrow" id="destPrev" aria-label="Previous destinations">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button type="button" class="slider-arrow" id="destNext" aria-label="Next destinations">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="slider">
+                    <div class="slider-track" id="destTrack">
+                        <article class="destination-card" data-code="IST" style="--card-color: #7c5a3a">
+                            <img src="~/assets/img/Istanul image.png" alt="Istanbul" class="destination-image">
+                            <div class="destination-shade"></div>
+                            <div class="destination-info">
+                                <div>
+                                    <h3>Istanbul</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i><span>Türkiye</span></p>
+                                </div>
+                                <div class="destination-price">
+                                    <small data-i18n="destinations.from">From</small>
+                                    <strong>$299</strong>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="destination-card" data-code="DXB" style="--card-color: #b5683c">
+                            <img src="~/assets/img/Dubai images.png" alt="Dubai" class="destination-image">
+                            <div class="destination-shade"></div>
+                            <div class="destination-info">
+                                <div>
+                                    <h3>Dubai</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i><span>UAE</span></p>
+                                </div>
+                                <div class="destination-price">
+                                    <small data-i18n="destinations.from">From</small>
+                                    <strong>$499</strong>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="destination-card" data-code="LHR" style="--card-color: #3f5878">
+                            <img src="~/assets/img/London image.png" alt="London" class="destination-image">
+                            <div class="destination-shade"></div>
+                            <div class="destination-info">
+                                <div>
+                                    <h3>London</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i><span>UK</span></p>
+                                </div>
+                                <div class="destination-price">
+                                    <small data-i18n="destinations.from">From</small>
+                                    <strong>$599</strong>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="destination-card" data-code="TBS" style="--card-color: #8a5b4c">
+                            <img src="~/assets/img/Tbilisi image.png" alt="Tbilisi" class="destination-image">
+                            <div class="destination-shade"></div>
+                            <div class="destination-info">
+                                <div>
+                                    <h3>Tbilisi</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i><span>Georgia</span></p>
+                                </div>
+                                <div class="destination-price">
+                                    <small data-i18n="destinations.from">From</small>
+                                    <strong>$349</strong>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="destination-card" data-code="CDG" style="--card-color: #5a5f86">
+                            <img src="~/assets/img/Paris image.png" alt="Paris" class="destination-image">
+                            <div class="destination-shade"></div>
+                            <div class="destination-info">
+                                <div>
+                                    <h3>Paris</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i><span>France</span></p>
+                                </div>
+                                <div class="destination-price">
+                                    <small data-i18n="destinations.from">From</small>
+                                    <strong>$449</strong>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="destination-card" data-code="FCO" style="--card-color: #9a6b3f">
+                            <img src="~/assets/img/Rome image.png" alt="Rome" class="destination-image">
+                            <div class="destination-shade"></div>
+                            <div class="destination-info">
+                                <div>
+                                    <h3>Rome</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i><span>Italy</span></p>
+                                </div>
+                                <div class="destination-price">
+                                    <small data-i18n="destinations.from">From</small>
+                                    <strong>$429</strong>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="destination-card" data-code="SVO" style="--card-color: #4b5f7a">
+                            <img src="~/assets/img/Moscow image.png" alt="Moscow" class="destination-image">
+                            <div class="destination-shade"></div>
+                            <div class="destination-info">
+                                <div>
+                                    <h3>Moscow</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i><span>Russia</span></p>
+                                </div>
+                                <div class="destination-price">
+                                    <small data-i18n="destinations.from">From</small>
+                                    <strong>$399</strong>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="destination-card" data-code="JFK" style="--card-color: #3b4d6b">
+                            <img src="~/assets/img/New York image.png" alt="New York" class="destination-image">
+                            <div class="destination-shade"></div>
+                            <div class="destination-info">
+                                <div>
+                                    <h3>New York</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i><span>USA</span></p>
+                                </div>
+                                <div class="destination-price">
+                                    <small data-i18n="destinations.from">From</small>
+                                    <strong>$899</strong>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="destination-card" data-code="AYT" style="--card-color: #3f7a8a">
+                            <img src="~/assets/img/Antalya image.png" alt="Antalya" class="destination-image">
+                            <div class="destination-shade"></div>
+                            <div class="destination-info">
+                                <div>
+                                    <h3>Antalya</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i><span>Türkiye</span></p>
+                                </div>
+                                <div class="destination-price">
+                                    <small data-i18n="destinations.from">From</small>
+                                    <strong>$199</strong>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="destination-card" data-code="BER" style="--card-color: #5b5f7a">
+                            <img src="~/assets/img/Germany.png" alt="Berlin" class="destination-image">
+                            <div class="destination-shade"></div>
+                            <div class="destination-info">
+                                <div>
+                                    <h3>Berlin</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i><span>Germany</span></p>
+                                </div>
+                                <div class="destination-price">
+                                    <small data-i18n="destinations.from">From</small>
+                                    <strong>$549</strong>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="destination-card" data-code="ALA" style="--card-color: #4d6f8a">
+                            <img src="~/assets/img/Almaty image.png" alt="Almaty" class="destination-image">
+                            <div class="destination-shade"></div>
+                            <div class="destination-info">
+                                <div>
+                                    <h3>Almaty</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i><span>Kazakhstan</span></p>
+                                </div>
+                                <div class="destination-price">
+                                    <small data-i18n="destinations.from">From</small>
+                                    <strong>$329</strong>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="destination-card" data-code="DOH" style="--card-color: #a0683f">
+                            <img src="~/assets/img/Qatar image.png" alt="Doha" class="destination-image">
+                            <div class="destination-shade"></div>
+                            <div class="destination-info">
+                                <div>
+                                    <h3>Doha</h3>
+                                    <p><i class="fa-solid fa-location-dot"></i><span>Qatar</span></p>
+                                </div>
+                                <div class="destination-price">
+                                    <small data-i18n="destinations.from">From</small>
+                                    <strong>$429</strong>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="offers">
+            <div class="container">
+                <div class="block-head">
+                    <h2 class="block-title" data-i18n="offers.title">Special Offers</h2>
+                </div>
+                <div class="offers-grid">
+                    <article class="offer">
+                        <div class="offer-image">
+                            <img src="~/assets/img/Offer 1 image.webp" alt="Early booking offer">
+                        </div>
+                        <div class="offer-text">
+                            <h3 data-i18n="offers.one.title">Save up to 20% when you book early</h3>
+                            <p data-i18n="offers.one.text">Book your flight at least 30 days in advance and get a special fare on selected routes. Available for all JetWay partner airlines.</p>
+                            <a href="#" class="learn-more" data-i18n="common.learnMore">Learn more</a>
+                        </div>
+                    </article>
+                    <article class="offer">
+                        <div class="offer-image">
+                            <img src="~/assets/img/Offer 2 image.webp" alt="Group travel offer">
+                        </div>
+                        <div class="offer-text">
+                            <h3 data-i18n="offers.two.title">Travel together and pay less</h3>
+                            <p data-i18n="offers.two.text">Booking for four or more passengers? Enjoy group discounts on the most popular routes, including Istanbul, Dubai and London.</p>
+                            <a href="#" class="learn-more" data-i18n="common.learnMore">Learn more</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="useful">
+            <div class="container">
+                <div class="block-head">
+                    <h2 class="block-title" data-i18n="useful.title">Useful Links</h2>
+                </div>
+                <div class="useful-grid">
+                    <article class="useful-card">
+                        <div class="useful-image">
+                            <img src="~/assets/img/Voice image.webp" alt="Voice Search">
+                        </div>
+                        <div class="useful-text">
+                            <h3 data-i18n="useful.voice.title">Voice Search</h3>
+                            <p data-i18n="useful.voice.text">Just say where you want to fly. JetWay understands your request and fills in the search form for you.</p>
+                            <a href="#" class="learn-more" data-i18n="common.learnMore">Learn more</a>
+                        </div>
+                    </article>
+                    <article class="useful-card">
+                        <div class="useful-image">
+                            <img src="~/assets/img/Seat image.webp" alt="Choose Your Seat">
+                        </div>
+                        <div class="useful-text">
+                            <h3 data-i18n="useful.seat.title">Choose Your Seat</h3>
+                            <p data-i18n="useful.seat.text">Pick your favourite seat on an interactive seat map and see the price of every seat before you book.</p>
+                            <a href="#" class="learn-more" data-i18n="common.learnMore">Learn more</a>
+                        </div>
+                    </article>
+                    <article class="useful-card">
+                        <div class="useful-image">
+                            <img src="~/assets/img/QR image.webp" alt="Manage Booking">
+                        </div>
+                        <div class="useful-text">
+                            <h3 data-i18n="useful.manage.title">Manage Booking</h3>
+                            <p data-i18n="useful.manage.text">Find your booking with your reservation code, review your trip details and manage your journey.</p>
+                            <a href="#" class="learn-more" data-i18n="common.learnMore">Learn more</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+
+@section Scripts {
+    <script src="~/js/home.js"></script>
+}
