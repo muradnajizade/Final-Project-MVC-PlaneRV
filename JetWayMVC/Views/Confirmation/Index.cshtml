@@ -1,0 +1,130 @@
+@{
+    ViewData["Title"] = "Booking Confirmation";
+    ViewData["Nav"] = "flights";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/confirmation.css">
+}
+
+    <main>
+        <section class="cf-head">
+            <div class="container cf-head-inner">
+                <span class="cf-check"><i class="fa-solid fa-check"></i></span>
+                <div class="cf-title">
+                    <h1 data-i18n="cf.title">Booking confirmed</h1>
+                    <p data-i18n="cf.subtitle">Your seats are reserved. Keep your PNR code to manage your booking.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cf container">
+            <div class="cf-layout" id="cfContent">
+                <div class="cf-main">
+                    <div class="form-card cf-pnr">
+                        <div>
+                            <small data-i18n="cf.pnrLabel">Booking reference (PNR)</small>
+                            <strong id="pnrCode"></strong>
+                        </div>
+                        <button type="button" class="cf-copy" id="copyBtn">
+                            <i class="fa-regular fa-copy"></i>
+                            <span id="copyText" data-i18n="cf.copy">Copy</span>
+                        </button>
+                    </div>
+
+                    <div class="form-card">
+                        <div class="card-head">
+                            <span class="card-badge"><i class="fa-solid fa-plane"></i></span>
+                            <div>
+                                <h2 data-i18n="cf.flight">Flight details</h2>
+                                <small id="cfFlightDate"></small>
+                            </div>
+                        </div>
+                        <div id="cfFlight"></div>
+                    </div>
+
+                    <div class="form-card">
+                        <div class="card-head">
+                            <span class="card-badge"><i class="fa-solid fa-users"></i></span>
+                            <div>
+                                <h2 data-i18n="cf.passengers">Passengers</h2>
+                            </div>
+                        </div>
+                        <ul class="cf-passengers" id="cfPassengers"></ul>
+                    </div>
+
+                    <div class="form-card">
+                        <div class="card-head">
+                            <span class="card-badge"><i class="fa-solid fa-envelope"></i></span>
+                            <div>
+                                <h2 data-i18n="cf.contact">Contact information</h2>
+                            </div>
+                        </div>
+                        <div class="cf-contact">
+                            <div>
+                                <small data-i18n="cf.email">Email</small>
+                                <strong id="cfEmail"></strong>
+                            </div>
+                            <div>
+                                <small data-i18n="cf.phone">Phone number</small>
+                                <strong id="cfPhone"></strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-card hidden" id="cfPaymentCard">
+                        <div class="card-head">
+                            <span class="card-badge"><i class="fa-solid fa-credit-card"></i></span>
+                            <div>
+                                <h2 data-i18n="cf.payment">Payment</h2>
+                            </div>
+                        </div>
+                        <div class="cf-contact">
+                            <div>
+                                <small data-i18n="cf.method">Payment method</small>
+                                <strong id="cfMethod"></strong>
+                            </div>
+                            <div>
+                                <small data-i18n="cf.paymentStatus">Status</small>
+                                <strong class="cf-paid" id="cfPaymentStatus"></strong>
+                            </div>
+                            <div>
+                                <small data-i18n="cf.paidOn">Paid on</small>
+                                <strong id="cfPaidOn"></strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="booking-summary">
+                    <h2 data-i18n="cf.priceTitle">Price summary</h2>
+                    <div class="summary-block summary-prices" id="cfPrices"></div>
+                    <a href="/my-trips" class="continue-btn">
+                        <span data-i18n="cf.myTrips">View my trips</span>
+                        <i class="fa-solid fa-suitcase"></i>
+                    </a>
+                    <button type="button" class="cf-secondary" id="printBtn">
+                        <i class="fa-solid fa-print"></i>
+                        <span data-i18n="cf.print">Print</span>
+                    </button>
+                    <a href="/" class="cf-link" data-i18n="cf.home">Back to home</a>
+                </aside>
+            </div>
+
+            <div class="form-card cf-empty hidden" id="cfEmpty">
+                <span class="card-badge"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <h2 data-i18n="cf.notFoundTitle">Booking not found</h2>
+                <p data-i18n="cf.notFoundText">We could not find this booking in this browser. Check your PNR or search for a new flight.</p>
+                <a href="/flights" class="continue-btn">
+                    <span data-i18n="cf.searchFlights">Search flights</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    
+
+@section Scripts {
+    <script src="~/js/confirmation.js"></script>
+}

@@ -1,0 +1,104 @@
+@{
+    ViewData["Title"] = "Payment";
+    ViewData["Nav"] = "flights";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/passengers.css">
+    <link rel="stylesheet" href="~/css/payment.css">
+}
+
+    <main>
+        <section class="pd-head">
+            <div class="container pd-head-inner">
+                <div class="pd-title">
+                    <h1 data-i18n="pay.title">Payment</h1>
+                    <p id="payRoute"></p>
+                </div>
+                <a href="/passengers" class="back-btn" id="backLink">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span data-i18n="pay.back">Back to passenger details</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="pd container">
+            <div class="pd-layout">
+                <form class="pd-form" id="payForm" novalidate>
+                    <div class="form-card">
+                        <div class="card-head">
+                            <span class="card-badge"><i class="fa-solid fa-credit-card"></i></span>
+                            <div>
+                                <h2 data-i18n="pay.cardTitle">Card details</h2>
+                                <small data-i18n="pay.cardText">Enter your bank card details to pay for the booking.</small>
+                            </div>
+                        </div>
+
+                        <div class="card-preview" id="cardPreview">
+                            <div class="card-preview-top">
+                                <i class="fa-solid fa-microchip"></i>
+                                <span class="card-brand" id="previewBrand"></span>
+                            </div>
+                            <p class="card-preview-number" id="previewNumber">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull;</p>
+                            <div class="card-preview-bottom">
+                                <div>
+                                    <small data-i18n="pay.holder">Card holder</small>
+                                    <strong id="previewName">FULL NAME</strong>
+                                </div>
+                                <div>
+                                    <small data-i18n="pay.validThru">Valid thru</small>
+                                    <strong id="previewExpiry">MM/YY</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-field full">
+                                <label for="cardNumber" data-i18n="pay.number">Card number</label>
+                                <input type="text" id="cardNumber" inputmode="numeric" autocomplete="off" placeholder="1234 5678 9012 3456" maxlength="19">
+                                <small class="field-error" id="err-cardNumber"></small>
+                            </div>
+                            <div class="form-field full">
+                                <label for="cardName" data-i18n="pay.name">Name on card</label>
+                                <input type="text" id="cardName" autocomplete="off" placeholder="NAME SURNAME" maxlength="40">
+                                <small class="field-error" id="err-cardName"></small>
+                            </div>
+                            <div class="form-field">
+                                <label for="cardExpiry" data-i18n="pay.expiry">Expiry date</label>
+                                <input type="text" id="cardExpiry" inputmode="numeric" autocomplete="off" placeholder="MM/YY" maxlength="5">
+                                <small class="field-error" id="err-cardExpiry"></small>
+                            </div>
+                            <div class="form-field">
+                                <label for="cardCvv" data-i18n="pay.cvv">CVV</label>
+                                <input type="password" id="cardCvv" inputmode="numeric" autocomplete="off" placeholder="&bull;&bull;&bull;" maxlength="3">
+                                <small class="field-error" id="err-cardCvv"></small>
+                            </div>
+                        </div>
+
+                        <p class="pay-demo"><i class="fa-solid fa-circle-info"></i><span data-i18n="pay.demo">This is a demo payment. No real money is charged and the full card number is never stored. Test card: 4242 4242 4242 4242.</span></p>
+                    </div>
+                </form>
+
+                <aside class="booking-summary">
+                    <h2 data-i18n="pay.summary">Order summary</h2>
+                    <div class="summary-flight" id="summaryFlight"></div>
+                    <div class="summary-block">
+                        <h3 data-i18n="pay.passengers">Passengers</h3>
+                        <ul id="summaryPassengers"></ul>
+                    </div>
+                    <div class="summary-block summary-prices" id="summaryPrices"></div>
+                    <button type="submit" form="payForm" class="continue-btn" id="payBtn">
+                        <i class="fa-solid fa-lock"></i>
+                        <span id="payBtnText"></span>
+                    </button>
+                    <p class="continue-hint" data-i18n="pay.secure">Secure payment. Your ticket is issued right after payment.</p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    
+
+@section Scripts {
+    <script src="~/js/payment.js"></script>
+}

@@ -1,0 +1,79 @@
+@{
+    ViewData["Title"] = "Flight Results";
+    ViewData["Nav"] = "flights";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/flights.css">
+}
+
+    <main>
+        <section class="results-head">
+            <div class="container results-head-inner">
+                <div class="route-summary">
+                    <h1 id="routeTitle"></h1>
+                    <p id="routeMeta"></p>
+                </div>
+                <a href="/" class="modify-btn">
+                    <i class="fa-solid fa-pen"></i>
+                    <span data-i18n="flights.modify">Modify search</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="results container">
+            <div class="date-strip" id="dateStrip"></div>
+
+            <div class="results-layout">
+                <button type="button" class="filter-toggle" id="filterToggle">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span data-i18n="flights.filters">Filters</span>
+                </button>
+
+                <aside class="filters" id="filters">
+                    <div class="filters-head">
+                        <h2 data-i18n="flights.filters">Filters</h2>
+                        <button type="button" class="filters-reset" id="resetFilters" data-i18n="flights.reset">Reset</button>
+                    </div>
+                    <div class="filter-group">
+                        <h3 data-i18n="flights.stops">Stops</h3>
+                        <div id="stopFilters"></div>
+                    </div>
+                    <div class="filter-group">
+                        <h3 data-i18n="flights.airlines">Airlines</h3>
+                        <div id="airlineFilters"></div>
+                    </div>
+                    <div class="filter-group">
+                        <h3 data-i18n="flights.maxPrice">Max price</h3>
+                        <input type="range" id="priceRange" class="price-range">
+                        <p class="price-value" id="priceValue"></p>
+                    </div>
+                </aside>
+
+                <div class="results-main">
+                    <div class="results-toolbar">
+                        <p class="result-count" id="resultCount"></p>
+                        <div class="sort-tabs" id="sortTabs">
+                            <button type="button" class="sort-tab active" data-sort="cheapest" data-i18n="flights.sortCheapest">Cheapest</button>
+                            <button type="button" class="sort-tab" data-sort="fastest" data-i18n="flights.sortFastest">Fastest</button>
+                            <button type="button" class="sort-tab" data-sort="earliest" data-i18n="flights.sortEarliest">Earliest</button>
+                        </div>
+                    </div>
+
+                    <div class="flight-list" id="flightList"></div>
+
+                    <div class="empty-state hidden" id="emptyState">
+                        <i class="fa-solid fa-plane-circle-xmark"></i>
+                        <h3 id="emptyTitle" data-i18n="flights.noneTitle">No flights found</h3>
+                        <p id="emptyText" data-i18n="flights.noneText">Try another date or change the filters.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+
+@section Scripts {
+    <script src="~/js/flights.js"></script>
+}

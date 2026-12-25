@@ -1,0 +1,54 @@
+@{
+    ViewData["Title"] = "My Trips";
+    ViewData["Nav"] = "trips";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/my-trips.css">
+}
+
+    <main>
+        <section class="mt-head">
+            <div class="container mt-head-inner">
+                <div class="mt-title">
+                    <h1 data-i18n="mt.title">My Trips</h1>
+                    <p data-i18n="mt.subtitle">All your bookings in one place.</p>
+                </div>
+                <a href="/flights" class="back-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span data-i18n="mt.search">Search flights</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="mt container">
+            <div class="mt-tabs" id="tripTabs">
+                <button type="button" class="mt-tab active" data-tab="upcoming">
+                    <span data-i18n="mt.upcoming">Upcoming</span>
+                    <small id="upcomingCount">0</small>
+                </button>
+                <button type="button" class="mt-tab" data-tab="past">
+                    <span data-i18n="mt.past">Past</span>
+                    <small id="pastCount">0</small>
+                </button>
+            </div>
+
+            <div class="mt-list" id="tripList"></div>
+
+            <div class="form-card mt-empty hidden" id="tripEmpty">
+                <span class="card-badge"><i class="fa-solid fa-suitcase"></i></span>
+                <h2 id="emptyTitle"></h2>
+                <p id="emptyText"></p>
+                <a href="/flights" class="continue-btn">
+                    <span data-i18n="mt.search">Search flights</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    
+
+@section Scripts {
+    <script src="~/js/my-trips.js"></script>
+}

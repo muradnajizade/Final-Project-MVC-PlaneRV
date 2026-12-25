@@ -1,0 +1,159 @@
+@{
+    ViewData["Title"] = "Login";
+    ViewData["Nav"] = "";
+    ViewData["Minimal"] = true;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/auth.css">
+}
+
+    <main class="auth">
+        <section class="auth-visual">
+            <img src="~/assets/img/Login register wind part image.png" alt="Airplane wing at sunset" class="auth-photo">
+            <div class="auth-shade"></div>
+            <div class="auth-hero">
+                <h1>
+                    <span data-i18n="auth.heroLine">Your Next Journey</span>
+                    <span class="auth-accent" data-i18n="auth.heroAccent">Starts Here</span>
+                </h1>
+                <p data-i18n="auth.heroText">Book flights, manage your trips, and explore the world with JetWay.</p>
+                <ul class="auth-features">
+                    <li>
+                        <i class="fa-solid fa-plane"></i>
+                        <span data-i18n="auth.featureBooking">Easy Booking</span>
+                    </li>
+                    <li>
+                        <i class="fa-regular fa-calendar-days"></i>
+                        <span data-i18n="auth.featureTrips">Manage Trips</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-headset"></i>
+                        <span data-i18n="auth.featureSupport">24/7 Support</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="auth-panel">
+            <div class="auth-card">
+                <h2 id="authTitle" data-i18n="auth.titleLogin">Welcome Back</h2>
+                <p class="auth-subtitle" id="authSubtitle" data-i18n="auth.subtitleLogin">Log in to your JetWay account</p>
+
+                <div class="auth-tabs" id="authTabs">
+                    <button type="button" class="auth-tab active" data-tab="login">
+                        <i class="fa-regular fa-user"></i>
+                        <span data-i18n="auth.tabLogin">Login</span>
+                    </button>
+                    <button type="button" class="auth-tab" data-tab="register">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span data-i18n="auth.tabRegister">Register</span>
+                    </button>
+                </div>
+
+                <form class="auth-form" id="loginForm" novalidate>
+                    <div class="auth-field">
+                        <label for="loginEmail" data-i18n="auth.email">Email</label>
+                        <div class="input-wrap">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="loginEmail" placeholder="Enter your email" data-i18n-placeholder="auth.emailPlaceholder" autocomplete="email">
+                        </div>
+                        <p class="auth-error"></p>
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="loginPassword" data-i18n="auth.password">Password</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="loginPassword" placeholder="Enter your password" data-i18n-placeholder="auth.passwordPlaceholder" autocomplete="current-password">
+                            <button type="button" class="toggle-password" aria-label="Show password">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <p class="auth-error"></p>
+                    </div>
+
+                    <label class="remember">
+                        <input type="checkbox" id="rememberMe">
+                        <span data-i18n="auth.remember">Remember me</span>
+                    </label>
+
+                    <button type="submit" class="auth-submit" data-i18n="auth.loginBtn">Log In</button>
+                    <p class="form-notice hidden" id="loginNotice" data-i18n="auth.demoLogin">Details are valid. Server login will be connected with the backend.</p>
+                </form>
+
+                <form class="auth-form hidden" id="registerForm" novalidate>
+                    <div class="auth-fields">
+                        <div class="auth-field">
+                            <label for="registerFirstName" data-i18n="auth.firstName">First name</label>
+                            <div class="input-wrap">
+                                <i class="fa-regular fa-user"></i>
+                                <input type="text" id="registerFirstName" placeholder="Enter first name" data-i18n-placeholder="auth.firstNamePlaceholder" autocomplete="given-name">
+                            </div>
+                            <p class="auth-error"></p>
+                        </div>
+
+                        <div class="auth-field">
+                            <label for="registerLastName" data-i18n="auth.lastName">Last name</label>
+                            <div class="input-wrap">
+                                <i class="fa-regular fa-user"></i>
+                                <input type="text" id="registerLastName" placeholder="Enter last name" data-i18n-placeholder="auth.lastNamePlaceholder" autocomplete="family-name">
+                            </div>
+                            <p class="auth-error"></p>
+                        </div>
+
+                        <div class="auth-field">
+                            <label for="registerEmail" data-i18n="auth.email">Email</label>
+                            <div class="input-wrap">
+                                <i class="fa-regular fa-envelope"></i>
+                                <input type="email" id="registerEmail" placeholder="Enter your email" data-i18n-placeholder="auth.emailPlaceholder" autocomplete="email">
+                            </div>
+                            <p class="auth-error"></p>
+                        </div>
+
+                        <div class="auth-field">
+                            <label for="registerPhone" data-i18n="auth.phone">Phone number</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-phone"></i>
+                                <input type="tel" id="registerPhone" placeholder="Enter phone number" data-i18n-placeholder="auth.phonePlaceholder" autocomplete="tel">
+                            </div>
+                            <p class="auth-error"></p>
+                        </div>
+
+                        <div class="auth-field">
+                            <label for="registerPassword" data-i18n="auth.password">Password</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" id="registerPassword" placeholder="Create a password" data-i18n-placeholder="auth.createPasswordPlaceholder" autocomplete="new-password">
+                                <button type="button" class="toggle-password" aria-label="Show password">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                            <p class="auth-error"></p>
+                        </div>
+
+                        <div class="auth-field">
+                            <label for="registerConfirm" data-i18n="auth.confirmPassword">Confirm password</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" id="registerConfirm" placeholder="Confirm your password" data-i18n-placeholder="auth.confirmPasswordPlaceholder" autocomplete="new-password">
+                                <button type="button" class="toggle-password" aria-label="Show password">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                            <p class="auth-error"></p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="auth-submit" data-i18n="auth.registerBtn">Create Account</button>
+                    <p class="form-notice hidden" id="registerNotice" data-i18n="auth.demoRegister">Details are valid. Account creation will be connected with the backend.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    
+
+@section Scripts {
+    <script src="~/js/auth.js"></script>
+}

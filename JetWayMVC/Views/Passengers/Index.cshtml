@@ -1,0 +1,82 @@
+@{
+    ViewData["Title"] = "Passenger Details";
+    ViewData["Nav"] = "flights";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/passengers.css">
+}
+
+    <main>
+        <section class="pd-head">
+            <div class="container pd-head-inner">
+                <div class="pd-title">
+                    <h1 data-i18n="pd.title">Passenger details</h1>
+                    <p id="pdRoute"></p>
+                </div>
+                <a href="/seats" class="back-btn" id="backLink">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span data-i18n="pd.back">Back to seats</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="pd container">
+            <div class="pd-layout">
+                <form class="pd-form" id="bookingForm" novalidate>
+                    <div id="travellerCards"></div>
+
+                    <div class="form-card">
+                        <div class="card-head">
+                            <span class="card-badge"><i class="fa-solid fa-envelope"></i></span>
+                            <div>
+                                <h2 data-i18n="pd.contact">Contact information</h2>
+                                <small data-i18n="pd.contactText">Your booking confirmation will be shown here.</small>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="contactEmail" data-i18n="pd.email">Email</label>
+                                <input type="email" id="contactEmail" name="email" placeholder="you@@example.com" autocomplete="email">
+                                <small class="field-error" id="err-contactEmail"></small>
+                            </div>
+                            <div class="form-field">
+                                <label for="contactPhone" data-i18n="pd.phone">Phone number</label>
+                                <input type="tel" id="contactPhone" name="phone" placeholder="+994 50 123 45 67" autocomplete="tel">
+                                <small class="field-error" id="err-contactPhone"></small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-field terms">
+                        <label class="check-line">
+                            <input type="checkbox" id="termsCheck">
+                            <span data-i18n="pd.terms">I agree to the Terms of Service and Privacy Policy</span>
+                        </label>
+                        <small class="field-error" id="err-termsCheck"></small>
+                    </div>
+                </form>
+
+                <aside class="booking-summary">
+                    <h2 data-i18n="pd.summary">Booking summary</h2>
+                    <div class="summary-flight" id="summaryFlight"></div>
+                    <div class="summary-block">
+                        <h3 data-i18n="pd.passengers">Passengers</h3>
+                        <ul id="summaryPassengers"></ul>
+                    </div>
+                    <div class="summary-block summary-prices" id="summaryPrices"></div>
+                    <button type="submit" form="bookingForm" class="continue-btn">
+                        <span data-i18n="pd.confirm">Continue to payment</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <p class="continue-hint" data-i18n="pd.noPayment">Nothing is charged yet. You will pay securely on the next step.</p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    
+
+@section Scripts {
+    <script src="~/js/passengers.js"></script>
+}
