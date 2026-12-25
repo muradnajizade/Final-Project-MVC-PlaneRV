@@ -1,6 +1,6 @@
 @{
     var nav = ViewData["Nav"] as string ?? "";
-    var minimal = ViewData["Minimal"] as bool? ?? false;
+    var minimal = (bool)(ViewData["Minimal"] ?? false);
 }
 <!DOCTYPE html>
 <html lang="en">
