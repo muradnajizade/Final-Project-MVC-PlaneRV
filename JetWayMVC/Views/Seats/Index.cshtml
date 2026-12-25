@@ -1,0 +1,79 @@
+@{
+    ViewData["Title"] = "Seat Selection";
+    ViewData["Nav"] = "flights";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/seats.css">
+}
+
+    <main>
+        <section class="seats-head">
+            <div class="container seats-head-inner">
+                <div class="seats-title">
+                    <h1 data-i18n="seats.title">Choose your seats</h1>
+                    <p id="seatsRoute"></p>
+                </div>
+                <a href="/flights" class="back-btn" id="backLink">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span data-i18n="seats.back">Back to results</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="seats container">
+            <div class="seats-layout">
+                <div class="seat-panel">
+                    <div class="passenger-tabs" id="passengerTabs"></div>
+                    <ul class="seat-legend" id="seatLegend"></ul>
+                    <div class="seat-tools">
+                        <button type="button" class="together-btn" id="togetherBtn">
+                            <i class="fa-solid fa-people-group"></i>
+                            <span data-i18n="seats.together">Seat us together</span>
+                        </button>
+                        <p class="seat-note hidden" id="seatNote"></p>
+                    </div>
+
+                    <div class="cabin">
+                        <div class="cabin-end">
+                            <i class="fa-solid fa-mug-saucer"></i>
+                            <span data-i18n="seats.front">Front</span>
+                            <i class="fa-solid fa-restroom"></i>
+                        </div>
+                        <div class="column-heads">
+                            <span>A</span><span>B</span><span>C</span>
+                            <span class="column-gap"></span>
+                            <span>D</span><span>E</span><span>F</span>
+                        </div>
+                        <div class="cabin-rows" id="cabinRows"></div>
+                        <div class="cabin-end">
+                            <i class="fa-solid fa-restroom"></i>
+                            <span data-i18n="seats.rear">Rear</span>
+                            <i class="fa-solid fa-mug-saucer"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="booking-summary">
+                    <h2 data-i18n="seats.summary">Booking summary</h2>
+                    <div class="summary-flight" id="summaryFlight"></div>
+                    <div class="summary-block">
+                        <h3 data-i18n="seats.passengers">Passengers</h3>
+                        <ul id="summaryPassengers"></ul>
+                    </div>
+                    <div class="summary-block summary-prices" id="summaryPrices"></div>
+                    <a class="continue-btn disabled" id="continueBtn">
+                        <span data-i18n="seats.continue">Continue</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <p class="continue-hint" id="continueHint" data-i18n="seats.selectAll">Select a seat for every passenger</p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    
+
+@section Scripts {
+    <script src="~/js/seats.js"></script>
+}
